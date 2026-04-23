@@ -534,6 +534,7 @@ window.submitModal=async()=>{
   window.closeModal();
 };
 window.delItem=async(id,col)=>{
+  if(!confirm('Delete this item? This cannot be undone.')) return;
   sync('syncing','Saving...');
   const fbMap={tm:'teamMembers',te:'expTeam',tl:'expTools',inf:'expInfra'};
   await deleteDoc(doc(db,fbMap[col]||col,id));
